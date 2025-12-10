@@ -17,7 +17,7 @@ public class Account {
 
 
 	public Account(Integer number, String holder, Double balance, Double withdrawLimit) {
-		super();
+		
 		this.number = number;
 		this.holder = holder;
 		this.balance = balance;
@@ -62,16 +62,18 @@ public class Account {
 	}
 	
 	public void withdraw (double amount) {
-		if(amount > withdrawLimit) {
-			throw new WithdrawalLimitExceededException ("Withdrawerror: The amount exceeds withdraw limit");
-			
-		}
-		if (amount > balance ) {
-			throw new InsufficientBalanceException ("Withdrawerror: Not enough balance");
-		}
 		
+		validateWithdraw(amount);
 		balance-= amount;
 	}
 	
-
+	public void validateWithdraw (double amount) {
+		if(amount > withdrawLimit) {
+			throw new WithdrawalLimitExceededException ("Withdraw error: The amount exceeds withdraw limit");
+			
+		}
+		if (amount > balance ) {
+			throw new InsufficientBalanceException ("Withdraw error: Not enough balance");
+		}
+	}
 }
